@@ -41,7 +41,7 @@
   .dial::before{content:"";position:absolute;inset:auto 0 10px 0;height:12px;
     background:repeating-linear-gradient(90deg,rgba(246,244,255,.35) 0 1px,transparent 1px 12px)}
   .dial ol{list-style:none;position:absolute;inset:0;display:flex;justify-content:space-between;align-items:flex-start;padding-top:9px}
-  .dial a{display:grid;text-decoration:none;font-size:.8rem;line-height:1.2;color:rgba(246,244,255,.6);padding:0 .25rem;text-align:center}
+  .dial a{display:grid;white-space:nowrap;text-decoration:none;font-size:.8rem;line-height:1.2;color:rgba(246,244,255,.6);padding:0 .25rem;text-align:center}
   .dial a b{font-family:var(--display);font-stretch:70%;font-size:.95rem;color:var(--paper);font-weight:700}
   .dial a[aria-current=true]{color:var(--red)}
   .dial a[aria-current=true] b{color:#fff}
@@ -178,7 +178,7 @@
   .reel-link{position:absolute;right:.6rem;bottom:.6rem;z-index:2;font-size:.78rem;font-weight:600;background:#fff;color:#000;padding:.25rem .6rem;border-radius:999px;text-decoration:none}
 
   .marques .wrap-stack{display:block}
-  .book h2{font-size:clamp(2.4rem,6vw,4.2rem)}
+  .book h2{font-size:clamp(2.4rem,6vw,4.2rem);hyphens:manual}
   /* Partenaires */
   .partners{list-style:none;margin-top:3.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:2px solid #000}
   .partners li{padding:1.2rem 1rem 1.2rem 0;border-bottom:1px solid var(--line);display:grid}
@@ -262,6 +262,71 @@
   .live-link.on-air::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
   @keyframes blink{50%{opacity:.25}}
 
+  /* ============ CONFIANCE ============ */
+  .trust{padding-block:2.2rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .trust .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:.8rem 2rem}
+  .trust-t{font-family:var(--text);text-transform:none;font-weight:600;font-stretch:100%;font-size:1rem;color:var(--muted);letter-spacing:0}
+  .trust-list{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem 2rem}
+  .trust-list li{font-family:var(--display);font-weight:800;font-stretch:55%;text-transform:uppercase;font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.1}
+  /* Accès par profil */
+  .paths{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:1.4rem}
+  .paths span{color:var(--muted);font-weight:500;margin-right:.2rem}
+  .paths a{text-decoration:none;font-weight:600;font-size:.95rem;border:1.5px solid var(--line);border-radius:999px;padding:.4rem .9rem}
+  .paths a:hover{border-color:#000}
+  /* FAQ */
+  .faq-wrap{margin-top:4rem}
+  .faq-t{font-family:var(--display);font-weight:800;font-stretch:55%;text-transform:uppercase;font-size:clamp(1.8rem,3.5vw,2.6rem);line-height:1;padding-bottom:.9rem;border-bottom:2px solid #000}
+  .faq details{border-bottom:1px solid #D6D6D6}
+  .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;padding:1.1rem 0;font-weight:700;font-size:1.08rem}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:1.5rem;line-height:1;transition:transform .2s}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq p{padding:0 0 1.2rem;max-width:64ch;color:#333}
+  .faq a{color:#000;font-weight:600}
+  .book .faq-wrap{display:block}
+
+  /* ============ ASSISTANT TONTON ============ */
+  .tt{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:.7rem;font-size:1rem}
+  .tt-btn{font:inherit;font-weight:700;display:flex;align-items:center;gap:.55rem;background:#000;color:#fff;border:0;border-radius:999px;padding:.85rem 1.2rem .85rem 1rem;cursor:pointer;box-shadow:0 16px 36px -14px rgba(0,0,0,.55)}
+  .tt-btn:hover{background:#222}
+  .tt-dot{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(229,50,45,.6);animation:ttpulse 2.4s infinite}
+  @keyframes ttpulse{70%{box-shadow:0 0 0 9px rgba(229,50,45,0)}100%{box-shadow:0 0 0 0 rgba(229,50,45,0)}}
+  .tt-nudge{position:relative;max-width:260px;background:#fff;border:1.5px solid #000;border-radius:16px 16px 4px 16px;padding:.8rem 2rem .8rem .95rem;font-size:.92rem;font-weight:500;box-shadow:0 16px 36px -18px rgba(0,0,0,.45)}
+  .tt-nudge-x{position:absolute;top:.3rem;right:.4rem;border:0;background:none;font-size:1.2rem;cursor:pointer;line-height:1;padding:.2rem}
+  .tt-panel{width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 140px));background:#fff;border-radius:22px;box-shadow:0 30px 70px -20px rgba(0,0,0,.5);display:flex;flex-direction:column;overflow:hidden;border:1.5px solid #000}
+  .tt-panel[hidden],.tt-nudge[hidden]{display:none}
+  .tt-head{display:flex;align-items:center;gap:.75rem;background:#000;color:#fff;padding:.9rem 1rem}
+  .tt-head h2{font-family:var(--display);font-weight:800;font-stretch:55%;text-transform:uppercase;font-size:1.6rem;line-height:1;letter-spacing:.01em}
+  .tt-head p{font-size:.82rem;opacity:.7}
+  .tt-head div{flex:1}
+  .tt-av{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+  .tt-av i{width:14px;height:14px;border-radius:50%;background:var(--red)}
+  .tt-close{font:inherit;font-size:1.5rem;line-height:1;width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer}
+  .tt-log{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem;background:#F6F6F6}
+  .msg{max-width:86%;padding:.65rem .85rem;border-radius:16px;line-height:1.45;font-size:.96rem;white-space:pre-line}
+  .msg.bot{background:#fff;border:1px solid #E4E4E4;border-bottom-left-radius:4px;align-self:flex-start}
+  .msg.me{background:#000;color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+  .msg a{color:inherit;font-weight:700}
+  .msg.typing{display:flex;gap:4px}
+  .msg.typing i{width:6px;height:6px;border-radius:50%;background:#999;animation:tttype 1s infinite}
+  .msg.typing i:nth-child(2){animation-delay:.15s}.msg.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes tttype{50%{opacity:.25}}
+  .tt-chips{display:flex;gap:.4rem;overflow-x:auto;padding:.6rem 1rem 0;scrollbar-width:none}
+  .tt-chips button{font:inherit;font-size:.86rem;font-weight:600;white-space:nowrap;border:1.5px solid #000;background:#fff;border-radius:999px;padding:.35rem .8rem;cursor:pointer}
+  .tt-chips button:hover{background:#000;color:#fff}
+  .tt-form{display:flex;gap:.5rem;padding:.7rem 1rem .3rem}
+  .tt-form input{flex:1;min-width:0;font:inherit;padding:.7rem .9rem;border:1.5px solid #D6D6D6;border-radius:999px}
+  .tt-form input:focus{outline:none;border-color:#000}
+  .tt-form button{font:inherit;font-size:1.2rem;font-weight:700;width:44px;height:44px;border-radius:50%;border:0;background:var(--red);color:#fff;cursor:pointer;flex:none}
+  .tt-note{font-size:.72rem;color:#8A8A8A;text-align:center;padding:0 1rem .6rem}
+  .tt.open .tt-btn{display:none}
+  @media (max-width:520px){
+    .tt{right:10px;left:10px;bottom:10px;align-items:stretch}
+    .tt-btn{align-self:flex-end}
+    .tt-panel{width:100%;height:min(78vh,620px)}
+    .tt-nudge{align-self:flex-end}
+  }
+
   /* ============ BADGE FIXE : disponibilité + réseaux ============ */
   .dispo{position:fixed;z-index:19;left:max(12px,calc((100vw - 1160px)/2 - 72px));top:calc(var(--band) + 18px);display:flex;flex-direction:column;align-items:center;gap:.4rem;background:#fff;border:1.5px solid #000;border-radius:999px;padding:.55rem .4rem;box-shadow:0 10px 30px -12px rgba(0,0,0,.35)}
   .dispo-tag{display:flex;flex-direction:column;align-items:center;gap:.45rem;text-decoration:none;font-weight:700;font-size:.78rem;padding:.2rem 0 .45rem;border-bottom:1.5px solid #E2E2E2}
@@ -299,11 +364,11 @@
     <nav class="dial" aria-label="Navigation">
       <ol>
         <li><a href="#accueil"><b>88.8</b><span>Accueil</span></a></li>
-        <li><a href="#medias"><b>91.6</b><span>Médias</span></a></li>
-        <li><a href="#evenements"><b>95.2</b><span>Événements</span></a></li>
-        <li><a href="#agenda"><b>97.6</b><span>Agenda</span></a></li>
-        <li><a href="#collaborations"><b>99.4</b><span>Collabs</span></a></li>
-        <li><a href="#voix-off"><b>103.0</b><span>Voix off</span></a></li>
+        <li><a href="#evenements"><b>91.6</b><span>Événements</span></a></li>
+        <li><a href="#agenda"><b>95.2</b><span>Agenda</span></a></li>
+        <li><a href="#collaborations"><b>97.6</b><span>Collabs</span></a></li>
+        <li><a href="#voix-off"><b>99.4</b><span>Voix off</span></a></li>
+        <li><a href="#medias"><b>103.0</b><span>Parcours</span></a></li>
         <li><a href="#reserver"><b>106.8</b><span>Réserver</span></a></li>
       </ol>
       <div class="needle" aria-hidden="true"></div>
@@ -333,9 +398,16 @@
           <li>Ambassadeur de marques</li>
         </ul>
         <div class="ctas">
-          <a class="btn btn-lamp" href="#reserver">Réserver pour un événement</a>
-          <a class="btn btn-ghost" href="#collaborations">Proposer un partenariat</a>
+          <a class="btn btn-lamp" href="#reserver">Réserver Gaëtan</a>
+          <a class="btn btn-ghost" href="#agenda">Voir l'agenda</a>
         </div>
+        <nav class="paths" aria-label="Accès rapide selon votre profil">
+          <span>Vous êtes</span>
+          <a href="#evenements">Organisateur</a>
+          <a href="#collaborations">Une marque</a>
+          <a href="#voix-off">Agence ou studio</a>
+          <a href="#agenda">Auditeur ou fan</a>
+        </nav>
       </div>
       <div class="portrait" role="img" aria-label="Emplacement pour le portrait de Gaëtan">
         Portrait de Gaëtan
@@ -344,43 +416,13 @@
     </div>
   </section>
 
-  <!-- MÉDIAS -->
-  <section id="medias" aria-labelledby="medias-t">
+  <!-- ILS LUI FONT CONFIANCE -->
+  <section class="trust" aria-labelledby="trust-t">
     <div class="wrap">
-      <h2 id="medias-t">Médias</h2>
-      <p class="intro">Radio, télé et réseaux : quinze ans de direct sur les ondes belges. Voici sa grille des programmes.</p>
-
-      <div class="grille" role="list">
-        <article class="show current" role="listitem">
-          <time>6h–9h</time>
-          <div><h3>Le Réveil de Tipik</h3><p>En duo avec Audrey, il réveille les auditeurs de Tipik (RTBF) depuis 2023, sur 88.8 FM à Bruxelles et sur Auvio.</p></div>
-          <span class="chip now">Tipik · 88.8 FM</span>
-        </article>
-        <article class="show" role="listitem">
-          <time>10h–13h</time>
-          <div><h3>La fin de matinée de Radio Contact</h3><p>Sa case quotidienne pendant des années, entre tubes et proximité avec les auditeurs.</p></div>
-          <span class="chip">Radio Contact</span>
-        </article>
-        <article class="show" role="listitem">
-          <time>18h–20h</time>
-          <div><h3>Les numéros 1</h3><p>Le meilleur des années 80 à aujourd'hui, en duo avec Mademoiselle Luna.</p></div>
-          <span class="chip">Radio Contact</span>
-        </article>
-        <article class="show" role="listitem">
-          <time>1 heure</time>
-          <div><h3>La Playlist de Tonton</h3><p>Les plaisirs coupables des mariages, avec un esprit de fête et une bonne dose de belgitude.</p></div>
-          <span class="chip">Radio Contact</span>
-        </article>
-        <article class="show" role="listitem">
-          <time>2018</time>
-          <div><h3>Good Morning Man</h3><p>Devenu super-héros du Good Morning pour relever des défis au profit de bonnes causes.</p></div>
-          <span class="chip">Radio Contact</span>
-        </article>
-      </div>
-      <p class="origin">Avant ça : une formation hôtelière à Spa, des études de journalisme à l'ISFSC et ses débuts sur Fun Radio en 2007.</p>
-
-      <div class="gal-head"><h3>Vu à l'écran</h3><p>Interviews, plateaux télé et passages dans les médias.</p></div>
-      <div class="reels" data-gallery="medias" role="list"></div>
+      <h2 id="trust-t" class="trust-t">On l'a entendu et vu avec</h2>
+      <ul class="trust-list">
+        <li>Tipik · RTBF</li><li>Radio Contact</li><li>Fun Radio</li><li>Miss Belgique</li><li>Marathon de Namur</li><li>Think Pink</li><li>France 2</li>
+      </ul>
     </div>
   </section>
 
@@ -505,6 +547,46 @@
     </div>
   </section>
 
+  <!-- MÉDIAS -->
+  <section id="medias" aria-labelledby="medias-t">
+    <div class="wrap">
+      <h2 id="medias-t">Parcours</h2>
+      <p class="intro">De Fun Radio à Tipik, en passant par Radio Contact et la télé : quinze ans de direct. Voici sa grille des programmes.</p>
+
+      <div class="grille" role="list">
+        <article class="show current" role="listitem">
+          <time>6h–9h</time>
+          <div><h3>Le Réveil de Tipik</h3><p>En duo avec Audrey, il réveille les auditeurs de Tipik (RTBF) depuis 2023, sur 88.8 FM à Bruxelles et sur Auvio.</p></div>
+          <span class="chip now">Tipik · 88.8 FM</span>
+        </article>
+        <article class="show" role="listitem">
+          <time>10h–13h</time>
+          <div><h3>La fin de matinée de Radio Contact</h3><p>Sa case quotidienne pendant des années, entre tubes et proximité avec les auditeurs.</p></div>
+          <span class="chip">Radio Contact</span>
+        </article>
+        <article class="show" role="listitem">
+          <time>18h–20h</time>
+          <div><h3>Les numéros 1</h3><p>Le meilleur des années 80 à aujourd'hui, en duo avec Mademoiselle Luna.</p></div>
+          <span class="chip">Radio Contact</span>
+        </article>
+        <article class="show" role="listitem">
+          <time>1 heure</time>
+          <div><h3>La Playlist de Tonton</h3><p>Les plaisirs coupables des mariages, avec un esprit de fête et une bonne dose de belgitude.</p></div>
+          <span class="chip">Radio Contact</span>
+        </article>
+        <article class="show" role="listitem">
+          <time>2018</time>
+          <div><h3>Good Morning Man</h3><p>Devenu super-héros du Good Morning pour relever des défis au profit de bonnes causes.</p></div>
+          <span class="chip">Radio Contact</span>
+        </article>
+      </div>
+      <p class="origin">Avant ça : une formation hôtelière à Spa, des études de journalisme à l'ISFSC et ses débuts sur Fun Radio en 2007.</p>
+
+      <div class="gal-head"><h3>Vu à l'écran</h3><p>Interviews, plateaux télé et passages dans les médias.</p></div>
+      <div class="reels" data-gallery="medias" role="list"></div>
+    </div>
+  </section>
+
   <!-- RÉSERVER -->
   <section class="book" id="reserver" aria-labelledby="book-t">
     <div class="wrap">
@@ -541,8 +623,45 @@
         </div>
       </form>
     </div>
+
+    <div class="wrap faq-wrap">
+      <h3 class="faq-t">Questions fréquentes</h3>
+      <div class="faq">
+        <details><summary>Comment réserver Gaëtan ?</summary><p>Remplissez le formulaire ci-dessus ou écrivez à <a href="mailto:Gaetan@onofflab.be">Gaetan@onofflab.be</a> avec la date, le lieu, le type d'événement et le nombre d'invités.</p></details>
+        <details><summary>Quand est-il disponible ?</summary><p>En semaine, il est à l'antenne de 6h à 9h pour Le Réveil de Tipik. Les jours libres sont affichés dans <a href="#agenda">l'agenda</a> : touchez-en un pour le réserver.</p></details>
+        <details><summary>Quels événements présente-t-il ?</summary><p>Élections et shows (comme Miss Belgique), événements sportifs (comme le Marathon de Namur), soirées d'entreprise et galas caritatifs.</p></details>
+        <details><summary>Fait-il des collaborations de marque ?</summary><p>Oui : contenus Instagram et TikTok, présence sur vos événements et voix pour vos spots. Choisissez « Un ambassadeur » dans le formulaire.</p></details>
+        <details><summary>Où le suivre au quotidien ?</summary><p>Sur Tipik chaque matin de semaine, et sur <a href="https://www.instagram.com/gaetanbartosz" target="_blank" rel="noopener">Instagram</a>, <a href="https://www.tiktok.com/@gaetanbartosz" target="_blank" rel="noopener">TikTok</a> et <a href="https://www.facebook.com/GaetanBartoszFanpage" target="_blank" rel="noopener">Facebook</a>.</p></details>
+      </div>
+    </div>
   </section>
 </main>
+
+<!-- ASSISTANT « TONTON » -->
+<div class="tt" id="tt">
+  <div class="tt-nudge" id="tt-nudge" hidden>
+    <button type="button" class="tt-nudge-x" id="tt-nudge-x" aria-label="Masquer">×</button>
+    <p>Une question sur Gaëtan ? Prochaine date, direct, réservation… je réponds !</p>
+  </div>
+  <div class="tt-panel" id="tt-panel" role="dialog" aria-modal="false" aria-labelledby="tt-title" hidden>
+    <header class="tt-head">
+      <span class="tt-av" aria-hidden="true"><i></i></span>
+      <div><h2 id="tt-title">Tonton</h2><p id="tt-sub">L'assistant de Gaëtan</p></div>
+      <button type="button" class="tt-close" id="tt-close" aria-label="Fermer l'assistant">×</button>
+    </header>
+    <div class="tt-log" id="tt-log" role="log" aria-live="polite"></div>
+    <div class="tt-chips" id="tt-chips"></div>
+    <form class="tt-form" id="tt-form" autocomplete="off">
+      <label class="sr" for="tt-in">Votre question</label>
+      <input id="tt-in" type="text" maxlength="400" placeholder="Posez votre question…">
+      <button type="submit" aria-label="Envoyer">↑</button>
+    </form>
+    <p class="tt-note">Réponses automatiques à partir des infos du site.</p>
+  </div>
+  <button type="button" class="tt-btn" id="tt-btn" aria-expanded="false" aria-controls="tt-panel">
+    <span class="tt-dot" aria-hidden="true"></span><span>Une question ?</span>
+  </button>
+</div>
 
 <footer>
   <div class="wrap">
@@ -633,7 +752,7 @@
   document.querySelectorAll('[data-type]').forEach(a => a.addEventListener('click', () => {
     document.querySelector(`input[value="${a.dataset.type}"]`).checked = true;
   }));
-  document.querySelector('.hero .btn-ghost').addEventListener('click', () => { document.getElementById('c2').checked = true; });
+  
 })();
 
 
@@ -810,6 +929,188 @@ const AGENDA = [
     t.textContent = live ? 'En direct maintenant · Écouter' : 'Écouter Tipik en direct';
   }
   refresh(); setInterval(refresh, 60000);
+})();
+
+
+/* ---------- 7. Assistant « Tonton » ----------
+   1) Répond lui-même aux questions courantes à partir des données du site (AGENDA, horaires, contacts).
+   2) Pour le reste, demande à /api/assistant (IA via Vercel AI Gateway, limitée aux infos du site). */
+(() => {
+  const $ = id => document.getElementById(id);
+  const root = $('tt'), btn = $('tt-btn'), panel = $('tt-panel'), log = $('tt-log'), form = $('tt-form'), input = $('tt-in');
+  const chipsBox = $('tt-chips'), nudge = $('tt-nudge');
+  const history = [];
+  const LIVE = 'https://www.rtbf.be/radio/liveradio/tipik';
+  const MAIL = 'Gaetan@onofflab.be';
+  const mois = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  const norm = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const pad = n => String(n).padStart(2, '0');
+  const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  const parse = x => { const [y,m,d] = x.split('-').map(Number); return new Date(y, m-1, d); };
+  const today = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
+  const human = x => { const d = parse(x); return `${d.getDate()} ${mois[d.getMonth()]}`; };
+
+  function brussels(){
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/Brussels', weekday:'short', hour:'2-digit', minute:'2-digit', hour12:false})
+      .formatToParts(new Date()).map(x => [x.type, x.value]));
+    const h = parseInt(p.hour, 10) % 24, wk = !['Sat','Sun'].includes(p.weekday);
+    return {h, wk, onAir: wk && h >= 6 && h < 9};
+  }
+  const upcoming = () => AGENDA.filter(e => !e.prive && parse(e.fin || e.date) >= today()).sort((a, b) => a.date.localeCompare(b.date));
+  const line = e => `• ${human(e.date)}${e.fin ? ' → ' + human(e.fin) : ''} : ${e.titre || 'événement'}${e.lieu ? ', ' + e.lieu : ''}${e.heure ? ' (' + e.heure + ')' : ''}`;
+
+  // ----- Réponses locales -----
+  const A = {
+    hello: () => `Bonjour ! Moi c'est Tonton, l'assistant de Gaëtan 👋\nDemandez-moi sa prochaine date, s'il est à l'antenne, ou comment le réserver.`,
+    next: () => {
+      const u = upcoming();
+      if (!u.length) return `Pas de date publique annoncée pour l'instant. Le plus sûr pour le retrouver : chaque matin de semaine de 6h à 9h sur Tipik, et sur [Instagram](https://www.instagram.com/gaetanbartosz) où il partage ses sorties.`;
+      return `Ses prochaines dates :\n${u.slice(0, 3).map(line).join('\n')}\n\nTout est dans [l'agenda](#agenda).`;
+    },
+    city: (c, label) => {
+      const u = upcoming().filter(e => norm(e.lieu || '').includes(c));
+      if (u.length) return `À ${label}, il sera là :\n${u.map(line).join('\n')}`;
+      return `Pas de date prévue à ${label} pour le moment. Vous organisez quelque chose là-bas ? [Réservez-le](#reserver) !`;
+    },
+    live: () => {
+      const b = brussels();
+      if (b.onAir) return `Oui, il est à l'antenne en ce moment ! Le Réveil de Tipik, avec Audrey 📻 [Écouter en direct](${LIVE})`;
+      return `Il est à l'antenne du lundi au vendredi de 6h à 9h pour Le Réveil de Tipik, avec Audrey. Sur 88.8 FM à Bruxelles ou [en direct sur le site de la RTBF](${LIVE}).`;
+    },
+    book: () => `Pour réserver Gaëtan (événement, collab, voix off…), le plus simple est [le formulaire](#reserver), ou un e-mail à ${MAIL}. Indiquez la date, le lieu et le type d'événement.`,
+    price: () => `Le tarif dépend de chaque événement (durée, lieu, format). Décrivez votre projet via [le formulaire](#reserver) et vous recevrez une proposition.`,
+    social: () => `Il est sur [Instagram](https://www.instagram.com/gaetanbartosz), [TikTok](https://www.tiktok.com/@gaetanbartosz) et [Facebook](https://www.facebook.com/GaetanBartoszFanpage). Coulisses, humour, voyages, bonnes adresses… et ses événements.`,
+    voice: () => `Oui, il prête sa voix : spots radio, jingles, vidéos d'entreprise, podcasts, annonces d'événements. Voir [la rubrique Voix off](#voix-off) ou demander via [le formulaire](#reserver).`,
+    collab: () => `Il collabore avec des marques : contenus Instagram et TikTok, présence sur vos événements, voix pour vos spots. Il est aussi ambassadeur de Think Pink et parrain de Clinicoeur. [Proposer un partenariat](#reserver)`,
+    who: () => `Gaëtan Bartosz, c'est la voix du Réveil de Tipik (RTBF) depuis 2023, après 13 ans sur Radio Contact. Il présente aussi Miss Belgique, des événements sportifs et des soirées d'entreprise. [Son parcours](#medias)`,
+    miss: () => `Oui, il présente l'élection de Miss Belgique ! Pour les dates de la prochaine édition, gardez un œil sur [l'agenda](#agenda) et son [Instagram](https://www.instagram.com/gaetanbartosz).`,
+    events: () => `Il présente élections et shows, événements sportifs (comme le Marathon de Namur), soirées d'entreprise et galas caritatifs. [Voir les formats](#evenements)`,
+    thanks: () => `Avec plaisir ! Belle journée, et à demain matin sur Tipik 😉`
+  };
+
+  const MONTHS = {janvier:0,fevrier:1,mars:2,avril:3,mai:4,juin:5,juillet:6,aout:7,septembre:8,octobre:9,novembre:10,decembre:11};
+  function findDate(q){
+    let m = q.match(/\b(\d{1,2})\s*(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)\b(?:\s*(\d{4}))?/);
+    let d, mo, y;
+    if (m) { d = +m[1]; mo = MONTHS[m[2]]; y = m[3] ? +m[3] : null; }
+    else if ((m = q.match(/\b(\d{1,2})[\/.](\d{1,2})(?:[\/.](\d{2,4}))?\b/))) { d = +m[1]; mo = +m[2]-1; y = m[3] ? (+m[3] < 100 ? 2000 + +m[3] : +m[3]) : null; }
+    else return null;
+    if (mo < 0 || mo > 11 || d < 1 || d > 31) return null;
+    let date = new Date(y || today().getFullYear(), mo, d);
+    if (!y && date < today()) date = new Date(date.getFullYear()+1, mo, d);
+    return date;
+  }
+  function availability(date){
+    const key = iso(date), label = `${date.getDate()} ${mois[date.getMonth()]}`;
+    if (date < today()) return `Le ${label} est déjà passé !`;
+    const hits = AGENDA.filter(e => key >= e.date && key <= (e.fin || e.date));
+    if (hits.some(e => !e.prive)) return `Le ${label}, il est déjà pris : ${hits.filter(e => !e.prive).map(e => e.titre || 'un événement').join(', ')}.`;
+    if (hits.length) return `Le ${label} n'est malheureusement pas disponible.`;
+    const wk = ![0,6].includes(date.getDay());
+    return `Bonne nouvelle : le ${label} est libre dans son agenda${wk ? ' (en dehors du Réveil de Tipik, de 6h à 9h)' : ''} ! [Réserver ce jour](#reserver)`;
+  }
+
+  const CITIES = ['bruxelles','namur','liege','charleroi','mons','wavre','spa','louvain-la-neuve','tournai','arlon','nivelles','verviers','dinant','huy','waterloo','ottignies','paris','lille','luxembourg','anvers','gand','bruges','marche-en-famenne','bastogne','ath','soignies'];
+  function local(raw){
+    const q = norm(raw);
+    if (/^(bonjour|salut|hello|coucou|hey|bonsoir|yo)\b/.test(q) && q.length < 25) return A.hello();
+    if (/\b(merci|top|super|genial)\b/.test(q) && q.length < 30) return A.thanks();
+    const dt = /(dispo|disponible|libre|pris|occupe|reserver le|booker le)/.test(q) ? findDate(q) : null;
+    if (dt) return availability(dt);
+    const agendaCities = AGENDA.map(e => norm(e.lieu || '')).filter(Boolean);
+    const city = [...CITIES, ...agendaCities].find(c => c && new RegExp('\\b' + c.replace(/[-]/g, '[- ]') + '\\b').test(q));
+    if (city && /(ou|quand|vient|passe|sera|retrouver|voir|date|bientot|ville|a )/.test(q)) {
+      const NICE = {liege:'Liège', 'louvain-la-neuve':'Louvain-la-Neuve', 'marche-en-famenne':'Marche-en-Famenne'};
+      const label = NICE[city] || city.replace(/(^|[- ])\S/g, x => x.toUpperCase());
+      return A.city(city, label);
+    }
+    if (/(prochain|prochaine|agenda|bientot|quand.*(voir|retrouver|croiser)|ou.*(retrouver|voir|croiser|le trouver)|ou est|ou sera|dates?\b)/.test(q)) return A.next();
+    if (/(antenne|en direct|direct|ecouter|tipik|reveil|radio|ce matin|maintenant|en ce moment)/.test(q)) return A.live();
+    if (/(tarif|prix|combien|cout|devis|budget)/.test(q)) return A.price();
+    if (/(reserv|booker|book|contacter|contact|mail|joindre|engager)/.test(q)) return A.book();
+    if (/(instagram|insta|tiktok|facebook|reseau|suivre)/.test(q)) return A.social();
+    if (/(voix|spot|jingle|podcast|doublage)/.test(q)) return A.voice();
+    if (/(marque|collab|partenariat|ambassad|sponsor|influence)/.test(q)) return A.collab();
+    if (/miss/.test(q)) return A.miss();
+    if (/(qui est|c.est qui|presente toi|parcours|carriere|biographie|radio contact)/.test(q)) return A.who();
+    if (/(evenement|soiree|gala|mariage|seminaire|animateur|presentateur|maitre de ceremonie|\bmc\b)/.test(q)) return A.events();
+    return null;
+  }
+
+  // ----- Affichage -----
+  const esc = t => t.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function rich(t){
+    return esc(t)
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|#[a-z-]+|mailto:[^\s)]+)\)/g, (m, txt, url) =>
+        `<a href="${url}"${url.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${txt}</a>`)
+      .replace(/([A-Za-z0-9._%+-]+@onofflab\.be)/g, '<a href="mailto:$1">$1</a>');
+  }
+  function say(text, who){
+    const m = document.createElement('div'); m.className = 'msg ' + who; m.innerHTML = rich(text);
+    log.appendChild(m); log.scrollTop = log.scrollHeight;
+    m.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => { if (matchMedia('(max-width:520px)').matches) close(); }));
+    return m;
+  }
+  function typing(){ const m = document.createElement('div'); m.className = 'msg bot typing'; m.innerHTML = '<i></i><i></i><i></i>'; log.appendChild(m); log.scrollTop = log.scrollHeight; return m; }
+
+  async function ask(q){
+    q = q.trim(); if (!q) return;
+    say(q, 'me'); history.push({role:'user', content:q});
+    const t = typing();
+    let answer = local(q);
+    if (!answer) {
+      try {
+        const r = await fetch('/api/assistant', {method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({messages: history.slice(-8), agenda: AGENDA})});
+        const j = r.ok ? await r.json() : null;
+        answer = j && j.answer;
+      } catch (e) {}
+      if (!answer) answer = `Bonne question ! Je n'ai pas la réponse ici. Le mieux : écrire à ${MAIL}, ou jeter un œil à [l'agenda](#agenda) et à son [Instagram](https://www.instagram.com/gaetanbartosz).`;
+    } else {
+      await new Promise(r => setTimeout(r, 450));
+    }
+    t.remove(); say(answer, 'bot'); history.push({role:'assistant', content:answer});
+    renderChips();
+  }
+
+  function renderChips(){
+    const b = brussels();
+    const chips = [
+      b.onAir ? 'Il est à l\'antenne là ?' : 'Quand l\'écouter ?',
+      'Sa prochaine date ?',
+      'Est-il dispo le 14 février ?',
+      'Comment le réserver ?',
+      'Ses réseaux ?',
+      'Il fait de la voix off ?'
+    ];
+    chipsBox.innerHTML = '';
+    chips.forEach(c => { const x = document.createElement('button'); x.type = 'button'; x.textContent = c; x.onclick = () => ask(c); chipsBox.appendChild(x); });
+  }
+
+  let greeted = false;
+  function open(){
+    panel.hidden = false; root.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); nudge.hidden = true;
+    if (!greeted) {
+      greeted = true;
+      const b = brussels();
+      say(b.onAir
+        ? `Bonjour ! Moi c'est Tonton 👋 Gaëtan est à l'antenne en ce moment sur Tipik. [Écouter en direct](${LIVE})\nQue voulez-vous savoir ?`
+        : `Bonjour ! Moi c'est Tonton, l'assistant de Gaëtan 👋\nSa prochaine date, où le retrouver, comment le réserver… demandez-moi !`, 'bot');
+      renderChips();
+    }
+    setTimeout(() => input.focus(), 50);
+  }
+  function close(){ panel.hidden = true; root.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.focus({preventScroll:true}); }
+  btn.addEventListener('click', open);
+  $('tt-close').addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) close(); });
+  form.addEventListener('submit', e => { e.preventDefault(); const q = input.value; input.value = ''; ask(q); });
+
+  // Petite bulle d'accueil, une fois par visite
+  let seen = false; try { seen = sessionStorage.getItem('tt-nudge') === '1'; } catch (e) {}
+  if (!seen) setTimeout(() => { if (panel.hidden) { nudge.hidden = false; try { sessionStorage.setItem('tt-nudge', '1'); } catch (e) {} } }, 9000);
+  $('tt-nudge-x').addEventListener('click', () => { nudge.hidden = true; });
+  nudge.querySelector('p').addEventListener('click', open);
 })();
 
 /* ---------- 3. Formulaire : ouvre la messagerie (remplacer l'adresse) ---------- */
